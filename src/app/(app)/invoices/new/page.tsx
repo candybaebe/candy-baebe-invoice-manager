@@ -12,7 +12,8 @@ export const metadata: Metadata = { title: "Create invoice" };
 export default function NewInvoicePage(props: PageProps<"/invoices/new">) {
   return (
     <>
-      <PageHeader title="Create invoice" description="Totals are calculated automatically. The invoice number is assigned when you issue it." />
+      <PageHeader title="Create"
+        accent="invoice" description="Totals are calculated automatically. The invoice number is assigned when you issue it." />
       <Suspense fallback={<PageSkeleton rows={10} />}>
         <NewInvoiceContent searchParams={props.searchParams} />
       </Suspense>

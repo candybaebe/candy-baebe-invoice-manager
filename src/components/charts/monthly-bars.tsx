@@ -6,9 +6,9 @@ export interface MonthPoint {
   received: number;
 }
 
-// Validated categorical pair (light surface): invoiced = slate blue, received = blush.
-const INVOICED = "#4b6cb7";
-const RECEIVED = "#c2607e";
+// Validated categorical pair (light surface): invoiced = sky blue, received = brand rose.
+const INVOICED = "#5b8fd1";
+const RECEIVED = "#a8435f";
 
 function niceMax(v: number) {
   if (v <= 0) return 1;

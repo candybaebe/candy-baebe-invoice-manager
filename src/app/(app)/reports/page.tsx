@@ -18,7 +18,8 @@ export const metadata: Metadata = { title: "Reports" };
 export default function ReportsPage(props: PageProps<"/reports">) {
   return (
     <>
-      <PageHeader title="Reports" description="Revenue, receivables and customer activity for any date range." />
+      <PageHeader title="Business"
+        accent="reports" description="Revenue, receivables and customer activity for any date range." />
       <Suspense fallback={<PageSkeleton rows={10} />}>
         <ReportsContent searchParams={props.searchParams} />
       </Suspense>
@@ -157,7 +158,7 @@ async function ReportsContent({ searchParams }: { searchParams: PageProps<"/repo
                     <span className="tabular-nums">{formatIDR(s.net_amount)}</span>
                   </div>
                   <div className="h-2 rounded-full bg-line/60">
-                    <div className="h-2 rounded-full bg-blush-600" style={{ width: `${Math.max(1, (s.net_amount / maxService) * 100)}%` }} />
+                    <div className="h-2 rounded-full bg-maroon" style={{ width: `${Math.max(1, (s.net_amount / maxService) * 100)}%` }} />
                   </div>
                   <p className="mt-1 text-xs text-muted">
                     {s.line_count} line{s.line_count === 1 ? "" : "s"} · qty {formatNumber(s.quantity)} · gross {formatIDR(s.gross_amount)}

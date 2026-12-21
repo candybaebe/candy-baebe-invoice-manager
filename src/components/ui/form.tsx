@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
 const control =
-  "w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-blush-400 focus:outline-none focus:ring-2 focus:ring-blush-100 disabled:bg-canvas disabled:text-muted aria-[invalid=true]:border-danger";
+  "w-full rounded-xl border border-line-strong bg-white px-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-maroon/60 focus:outline-none focus:ring-4 focus:ring-blush-100 disabled:bg-canvas disabled:text-muted aria-[invalid=true]:border-danger";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(control, "h-10", className)} {...props} />;
@@ -56,7 +56,7 @@ export function FormMessage({ kind, children }: { kind: "error" | "success"; chi
     <div
       role={kind === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-lg px-3 py-2 text-sm",
+        "rounded-xl px-3 py-2 text-sm",
         kind === "error" ? "bg-danger-bg text-danger" : "bg-success-bg text-success",
       )}
     >

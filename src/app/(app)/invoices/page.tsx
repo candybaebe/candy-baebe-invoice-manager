@@ -20,7 +20,8 @@ export default function InvoicesPage(props: PageProps<"/invoices">) {
   return (
     <>
       <PageHeader
-        title="Invoices"
+        title="All"
+        accent="invoices"
         description="All issued invoices and drafts."
         actions={<LinkButton href="/invoices/new">Create invoice</LinkButton>}
       />

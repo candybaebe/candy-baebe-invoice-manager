@@ -63,7 +63,8 @@ async function InvoiceContent({ params }: { params: PageProps<"/invoices/[id]">[
         <Link href="/invoices" className="text-ink-soft hover:text-ink">← Invoices</Link>
       </div>
       <PageHeader
-        title={invoice.invoice_number ?? "Draft invoice"}
+        title="Invoice"
+        accent={invoice.invoice_number ?? "draft"}
         description={isDraft ? "Not issued yet: no number, not counted as revenue, no PDF." : `Issued ${formatDate(invoice.issued_at)}`}
         actions={
           <div className="no-print flex flex-wrap gap-2">

@@ -7,7 +7,8 @@ export const metadata: Metadata = { title: "New customer" };
 export default function NewCustomerPage() {
   return (
     <div className="max-w-2xl">
-      <PageHeader title="New customer" description="Add a customer so you can invoice them." />
+      <PageHeader title="New"
+        accent="customer" description="Add a customer so you can invoice them." />
       <Card className="p-6">
         <CustomerForm />
       </Card>

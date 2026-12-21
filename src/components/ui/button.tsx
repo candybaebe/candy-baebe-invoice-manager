@@ -6,17 +6,17 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
 type Size = "sm" | "md";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-white hover:bg-ink/90",
-  accent: "bg-blush-600 text-white hover:bg-blush-700",
-  secondary: "bg-surface text-ink border border-line-strong hover:bg-canvas",
-  ghost: "text-ink-soft hover:bg-blush-50 hover:text-ink",
-  danger: "bg-surface text-danger border border-line-strong hover:bg-danger-bg",
+  primary: "bg-maroon text-white shadow-[0_4px_14px_rgb(123,45,66,0.25)] hover:bg-maroon-dark",
+  accent: "bg-butter text-ink border border-ink/80 hover:bg-[#ffdb2e]",
+  secondary: "bg-white/90 text-ink border border-ink/70 hover:bg-white",
+  ghost: "text-ink-soft hover:bg-white/70 hover:text-ink",
+  danger: "bg-white/90 text-danger border border-danger/40 hover:bg-danger-bg",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  sm: "h-8 px-3.5 text-sm",
+  md: "h-10 px-5 text-sm",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {

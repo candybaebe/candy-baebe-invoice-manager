@@ -11,7 +11,8 @@ export const metadata: Metadata = { title: "Settings" };
 export default function SettingsPage() {
   return (
     <div className="max-w-4xl">
-      <PageHeader title="Settings" description="Business details, payment information and invoice defaults." />
+      <PageHeader title="Business"
+        accent="settings" description="Business details, payment information and invoice defaults." />
       <Suspense fallback={<PageSkeleton rows={10} />}>
         <SettingsContent />
       </Suspense>

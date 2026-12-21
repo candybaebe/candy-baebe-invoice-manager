@@ -36,7 +36,8 @@ async function EditContent({ params }: { params: PageProps<"/invoices/[id]/edit"
       <div className="mb-2 text-sm">
         <Link href={`/invoices/${id}`} className="text-ink-soft hover:text-ink">← Back to draft</Link>
       </div>
-      <PageHeader title="Edit draft invoice" description="Drafts can be changed freely until they are issued." />
+      <PageHeader title="Edit"
+        accent="draft" description="Drafts can be changed freely until they are issued." />
       <InvoiceForm
         customers={formData.customers}
         services={formData.services}

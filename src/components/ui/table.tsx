@@ -12,7 +12,7 @@ export function Th({ className, ...props }: ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "border-b border-line px-5 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted",
+        "border-b border-line px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-muted",
         className,
       )}
       {...props}
@@ -23,5 +23,5 @@ export function Td({ className, ...props }: ComponentProps<"td">) {
   return <td className={cn("border-b border-line px-5 py-3 align-middle text-ink", className)} {...props} />;
 }
 export function Tr({ className, ...props }: ComponentProps<"tr">) {
-  return <tr className={cn("transition-colors hover:bg-canvas/70 [&:last-child>td]:border-b-0", className)} {...props} />;
+  return <tr className={cn("transition-colors hover:bg-blush-50/60 [&:last-child>td]:border-b-0", className)} {...props} />;
 }

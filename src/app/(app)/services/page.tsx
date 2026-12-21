@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: "Services & Pricing" };
 export default function ServicesPage() {
   return (
     <>
-      <PageHeader title="Services & Pricing" description="Your service catalogue and default prices in IDR." />
+      <PageHeader title="Services &"
+        accent="pricing" description="Your service catalogue and default prices in IDR." />
       <Suspense fallback={<PageSkeleton />}>
         <ServicesContent />
       </Suspense>

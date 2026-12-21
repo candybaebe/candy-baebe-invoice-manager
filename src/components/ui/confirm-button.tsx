@@ -57,11 +57,11 @@ export function ConfirmButton({
       </Button>
       <dialog
         ref={ref}
-        className="m-auto w-[min(92vw,420px)] rounded-2xl border border-line bg-surface p-0 text-ink shadow-xl"
+        className="m-auto w-[min(92vw,420px)] rounded-2xl border border-white bg-white p-0 text-ink shadow-2xl"
         onClose={() => setError(null)}
       >
         <div className="p-6">
-          <h2 className="text-base font-semibold">{title}</h2>
+          <h2 className="font-serif text-2xl italic">{title}</h2>
           <div className="mt-2 text-sm text-ink-soft">{description}</div>
           {error && <p className="mt-3 rounded-lg bg-danger-bg px-3 py-2 text-sm text-danger">{error}</p>}
           <div className="mt-6 flex justify-end gap-2">

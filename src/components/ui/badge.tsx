@@ -2,8 +2,8 @@ import { STATUS_LABEL } from "@/lib/format";
 import { cn } from "./cn";
 
 const styles: Record<string, string> = {
-  draft: "bg-line/60 text-ink-soft",
-  unpaid: "bg-blush-50 text-blush-700",
+  draft: "bg-sky-100 text-ink-soft border border-sky-200",
+  unpaid: "bg-blush-100 text-maroon border border-blush-200",
   partial: "bg-warning-bg text-warning",
   paid: "bg-success-bg text-success",
   overdue: "bg-danger-bg text-danger",
@@ -14,7 +14,7 @@ const styles: Record<string, string> = {
 
 export function Badge({ tone, children }: { tone: string; children: React.ReactNode }) {
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium", styles[tone] ?? styles.draft)}>
+    <span className={cn("inline-flex items-center rounded-full border border-transparent px-2.5 py-0.5 text-xs font-medium", styles[tone] ?? styles.draft)}>
       {children}
     </span>
   );

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { addDays, formatDate, formatIDR, todayJakarta } from "@/lib/format";
 import type { InvoiceOverview } from "@/lib/types";
-import { Card, CardHeader, EmptyState, PageHeader, PageSkeleton } from "@/components/ui/card";
+import { Card, CardHeader, EmptyState, PageHeader, PageSkeleton, Polaroid } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Table, Td, Th, Tr } from "@/components/ui/table";
@@ -16,8 +16,9 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader
-        title="Dashboard"
-        description="Cash received, outstanding balances and recent activity."
+        title="Hello,"
+        accent="Candy_baebe"
+        description="Cash received, outstanding balances and what happened lately."
         actions={<LinkButton href="/invoices/new">Create invoice</LinkButton>}
       />
       <Suspense fallback={<PageSkeleton rows={8} />}>
@@ -62,18 +63,20 @@ async function DashboardContent() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        <Stat label="Cash received" value={formatIDR(s.cash_received)} hint="Sum of all recorded payments" accent />
-        <Stat label="Outstanding balance" value={formatIDR(s.outstanding_total)} hint="Issued invoices not yet paid" />
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <Stat tint="pink" tilt={-1} label="cash received" value={formatIDR(s.cash_received)} hint="Sum of all recorded payments" />
+        <Stat tint="sky" tilt={1} label="outstanding balance" value={formatIDR(s.outstanding_total)} hint="Issued invoices not yet paid" />
         <Stat
-          label="Total invoiced"
+          tint="butter"
+          tilt={-1}
+          label="total invoiced"
           value={formatIDR(s.invoiced_total)}
           hint={Number(s.overpaid_total) > 0 ? `Includes ${formatIDR(s.overpaid_total)} overpaid` : "Issued invoices (excludes drafts)"}
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-        <Count label="Issued invoices" value={s.invoice_count} href="/invoices" />
+      <div className="flex flex-wrap gap-2">
+        <Count label="Issued" value={s.invoice_count} href="/invoices" />
         <Count label="Paid" value={s.paid_count} href="/invoices?status=paid" />
         <Count label="Unpaid" value={s.unpaid_count} href="/invoices?status=unpaid" />
         <Count label="Partially paid" value={s.partial_count} href="/invoices?status=partial" />
@@ -92,7 +95,7 @@ async function DashboardContent() {
           <CardHeader
             title="Recent invoices"
             action={
-              <Link href="/invoices" className="text-xs font-medium text-blush-700 hover:underline">
+              <Link href="/invoices" className="rounded-full border border-ink/60 bg-white px-3 py-1 text-xs font-medium hover:bg-butter">
                 View all
               </Link>
             }
@@ -147,21 +150,39 @@ async function DashboardContent() {
   );
 }
 
-function Stat({ label, value, hint, accent }: { label: string; value: string; hint: string; accent?: boolean }) {
+function Stat({
+  label,
+  value,
+  hint,
+  tint,
+  tilt,
+}: {
+  label: string;
+  value: string;
+  hint: string;
+  tint: "pink" | "sky" | "butter";
+  tilt: -1 | 1;
+}) {
   return (
-    <Card className={accent ? "border-blush-200 bg-blush-50/40 p-5" : "p-5"}>
-      <p className="text-xs font-medium uppercase tracking-wide text-ink-soft">{label}</p>
-      <p className="mt-2 text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
-      <p className="mt-1 text-xs text-muted">{hint}</p>
-    </Card>
+    <Polaroid tint={tint} tilt={tilt} caption={label}>
+      <p className="text-[28px] font-semibold leading-tight tracking-tight tabular-nums text-ink">{value}</p>
+      <p className="mt-1 text-xs text-ink-soft">{hint}</p>
+    </Polaroid>
   );
 }
 
 function Count({ label, value, href, warn }: { label: string; value: number; href: string; warn?: boolean }) {
   return (
-    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 transition-colors hover:border-blush-200">
-      <p className="text-xs text-ink-soft">{label}</p>
-      <p className={`mt-1 text-xl font-semibold tabular-nums ${warn ? "text-danger" : ""}`}>{value}</p>
+    <Link
+      href={href}
+      className={`inline-flex items-center gap-2 rounded-full border bg-white/80 py-1.5 pr-4 pl-1.5 text-sm transition-colors hover:bg-white ${
+        warn ? "border-danger/60" : "border-ink/60"
+      }`}
+    >
+      <span className={`grid h-7 min-w-7 place-items-center rounded-full px-2 text-xs font-semibold tabular-nums ${warn ? "bg-danger text-white" : "bg-ink text-white"}`}>
+        {value}
+      </span>
+      <span className="underline underline-offset-4">{label}</span>
     </Link>
   );
 }

@@ -18,7 +18,8 @@ const isDate = (v?: string) => !!v && /^\d{4}-\d{2}-\d{2}$/.test(v);
 export default function PaymentsPage(props: PageProps<"/payments">) {
   return (
     <>
-      <PageHeader title="Payments" description="Cash actually received, and invoices still waiting for payment." />
+      <PageHeader title="Payments"
+        accent="received" description="Cash actually received, and invoices still waiting for payment." />
       <Suspense fallback={<PageSkeleton rows={8} />}>
         <PaymentsContent searchParams={props.searchParams} />
       </Suspense>

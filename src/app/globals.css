@@ -3,28 +3,36 @@
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
 
-  /* Candy_baebe palette */
-  --color-canvas: #faf8f6;      /* warm off-white page background */
-  --color-surface: #ffffff;     /* cards */
-  --color-sidebar: #f1f0ee;     /* light grey sidebar */
-  --color-ink: #2b2b2e;         /* charcoal text */
-  --color-ink-soft: #55555b;
-  --color-muted: #8a8a90;
-  --color-line: #ebe8e4;        /* hairline borders */
-  --color-line-strong: #dcd8d3;
-  --color-blush-50: #fdf3f5;
-  --color-blush-100: #f9e3e9;
-  --color-blush-200: #f3cbd6;
-  --color-blush-400: #e39bb0;
-  --color-blush-600: #c2607e;   /* accent text / focus */
-  --color-blush-700: #a24764;
-  --color-success: #3f7d5c;
-  --color-success-bg: #ecf5ef;
-  --color-warning: #9a6a1c;
-  --color-warning-bg: #fbf3e4;
-  --color-danger: #b4443c;
-  --color-danger-bg: #fbeceb;
+  /* Candy_baebe "dreamy sky" palette */
+  --color-canvas: #f4f8fd;       /* fallback page background under the sky */
+  --color-surface: #ffffff;      /* cards */
+  --color-sidebar: rgb(255 255 255 / 0.55);
+  --color-ink: #1d1a1c;          /* near-black text */
+  --color-ink-soft: #4f474b;
+  --color-muted: #8a8087;
+  --color-line: #efe6ea;         /* hairline borders */
+  --color-line-strong: #e1d3d9;
+  --color-blush-50: #fdf2f5;
+  --color-blush-100: #f9e1e8;
+  --color-blush-200: #f2c5d3;
+  --color-blush-400: #e08aa5;
+  --color-blush-600: #a8435f;    /* accent text / focus */
+  --color-blush-700: #7b2d42;    /* brand maroon */
+  --color-maroon: #7b2d42;
+  --color-maroon-dark: #5f2133;
+  --color-sky-100: #e4effa;
+  --color-sky-200: #cfe2f5;
+  --color-sky-400: #8db8e3;
+  --color-butter: #ffe45c;       /* highlighter yellow */
+  --color-butter-soft: #fff4b8;
+  --color-success: #2f7a52;
+  --color-success-bg: #e6f4ec;
+  --color-warning: #8f6110;
+  --color-warning-bg: #fdf1d6;
+  --color-danger: #b23a3a;
+  --color-danger-bg: #fbe9e9;
 }
 
 html {
@@ -32,9 +40,18 @@ html {
   color: var(--color-ink);
 }
 
+/* Soft sky with drifting clouds, fixed behind everything. */
 body {
   font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-feature-settings: "tnum" 1;
+  background:
+    radial-gradient(60% 40% at 12% 8%, rgb(255 255 255 / 0.95), transparent 70%),
+    radial-gradient(45% 30% at 85% 14%, rgb(255 255 255 / 0.85), transparent 70%),
+    radial-gradient(55% 35% at 70% 82%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(40% 28% at 20% 70%, rgb(255 236 242 / 0.85), transparent 70%),
+    radial-gradient(35% 25% at 95% 55%, rgb(255 228 238 / 0.7), transparent 70%),
+    linear-gradient(180deg, #bcd6f1 0%, #d6e6f7 45%, #eef3fb 75%, #fbeef3 100%);
+  background-attachment: fixed;
 }
 
 :focus-visible {
@@ -43,16 +60,27 @@ body {
 }
 
 ::selection {
-  background: var(--color-blush-100);
+  background: var(--color-butter-soft);
 }
 
 dialog::backdrop {
-  background: rgb(43 43 46 / 0.28);
-  backdrop-filter: blur(2px);
+  background: rgb(29 26 28 / 0.3);
+  backdrop-filter: blur(3px);
+}
+
+/* Yellow highlighter behind italic serif words, like a marker stroke. */
+.highlight {
+  background: linear-gradient(180deg, transparent 12%, var(--color-butter) 12%, var(--color-butter) 92%, transparent 92%);
+  padding: 0 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 @media print {
   .no-print {
     display: none !important;
+  }
+  body {
+    background: #fff;
   }
 }

@@ -23,49 +23,69 @@ export interface InvoicePdfData {
 }
 
 const C = {
-  ink: "#2b2b2e",
-  soft: "#55555b",
-  muted: "#8a8a90",
-  line: "#ebe8e4",
-  blush: "#c2607e",
-  blushBg: "#fdf3f5",
+  ink: "#1d1a1c",
+  soft: "#4f474b",
+  muted: "#8a8087",
+  line: "#f0e3e8",
+  maroon: "#7b2d42",
+  rose: "#a8435f",
+  pink: "#fbe4eb",
+  pinkSoft: "#fdf4f7",
+  sky: "#dcebf8",
+  butter: "#ffe45c",
 };
 
+/** Header band: 14 strips blending sky blue into blush pink (react-pdf has no CSS gradients). */
+const BAND = Array.from({ length: 14 }, (_, i) => {
+  const t = i / 13;
+  const mix = (a: number, b: number) => Math.round(a + (b - a) * t);
+  const [r1, g1, b1] = [0xdc, 0xeb, 0xf8];
+  const [r2, g2, b2] = [0xfb, 0xe4, 0xeb];
+  return `rgb(${mix(r1, r2)}, ${mix(g1, g2)}, ${mix(b1, b2)})`;
+});
+
 const s = StyleSheet.create({
-  page: { paddingTop: 44, paddingBottom: 64, paddingHorizontal: 44, fontFamily: "Helvetica", fontSize: 9.5, color: C.ink, backgroundColor: "#ffffff", lineHeight: 1.4 },
-  accentBar: { position: "absolute", top: 0, left: 0, right: 0, height: 5, backgroundColor: C.blush },
-  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
+  page: { paddingTop: 34, paddingBottom: 64, paddingHorizontal: 40, fontFamily: "Helvetica", fontSize: 9.5, color: C.ink, backgroundColor: "#ffffff", lineHeight: 1.4 },
+  // Dreamy header band: sky fading into pink, with soft white "clouds".
+  cloud: { position: "absolute", backgroundColor: "#ffffff", opacity: 0.7, borderRadius: 40 },
+  header: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", height: 92 },
   brandRow: { flexDirection: "row", alignItems: "center" },
-  logo: { width: 44, height: 44, objectFit: "contain", marginRight: 10 },
-  logoFallback: { width: 36, height: 36, borderRadius: 9, backgroundColor: C.blushBg, marginRight: 10, justifyContent: "center", alignItems: "center" },
-  logoFallbackText: { color: C.blush, fontFamily: "Helvetica-Bold", fontSize: 14 },
-  businessName: { fontSize: 14, fontFamily: "Helvetica-Bold" },
+  logoFrame: { backgroundColor: "#ffffff", padding: 4, paddingBottom: 9, marginRight: 10, transform: "rotate(-4deg)" },
+  logo: { width: 40, height: 40, objectFit: "contain" },
+  logoFallback: { width: 34, height: 34, backgroundColor: C.pink, justifyContent: "center", alignItems: "center" },
+  logoFallbackText: { color: C.maroon, fontFamily: "Times-Italic", fontSize: 20 },
+  businessName: { fontSize: 15, fontFamily: "Helvetica-Bold" },
   small: { fontSize: 8.5, color: C.soft },
-  title: { fontSize: 22, fontFamily: "Helvetica-Bold", letterSpacing: 1, textAlign: "right", lineHeight: 1 },
-  number: { fontSize: 10, color: C.blush, textAlign: "right", marginTop: 6, fontFamily: "Helvetica-Bold" },
-  metaRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 28, paddingBottom: 16, borderBottomWidth: 1, borderBottomColor: C.line },
-  label: { fontSize: 7.5, color: C.muted, textTransform: "uppercase", letterSpacing: 0.8, marginBottom: 3 },
+  title: { fontSize: 30, fontFamily: "Helvetica-Bold", letterSpacing: -0.5, textAlign: "right", lineHeight: 1 },
+  number: { fontSize: 13, fontFamily: "Times-Italic", color: C.ink, backgroundColor: C.butter, paddingHorizontal: 6, paddingVertical: 2, marginTop: 6, alignSelf: "flex-end" },
+  metaRow: { flexDirection: "row", justifyContent: "space-between", marginTop: 20, padding: 14, backgroundColor: "#ffffff", borderRadius: 10, borderWidth: 1, borderColor: C.line },
+  label: { fontSize: 7.5, color: C.rose, textTransform: "uppercase", letterSpacing: 0.9, marginBottom: 3, fontFamily: "Helvetica-Bold" },
   metaGrid: { flexDirection: "row" },
-  metaCell: { marginLeft: 24, minWidth: 70 },
+  metaCell: { marginLeft: 22, minWidth: 66 },
   strong: { fontFamily: "Helvetica-Bold" },
   table: { marginTop: 18 },
-  thRow: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: C.ink, paddingBottom: 6 },
-  tr: { flexDirection: "row", borderBottomWidth: 1, borderBottomColor: C.line, paddingVertical: 8 },
-  th: { fontSize: 7.5, color: C.soft, textTransform: "uppercase", letterSpacing: 0.6 },
+  thRow: { flexDirection: "row", backgroundColor: C.maroon, borderRadius: 8, paddingVertical: 7, paddingHorizontal: 10 },
+  tr: { flexDirection: "row", paddingVertical: 9, paddingHorizontal: 10, borderBottomWidth: 1, borderBottomColor: C.line },
+  trAlt: { backgroundColor: C.pinkSoft },
+  th: { fontSize: 7.5, color: "#ffffff", textTransform: "uppercase", letterSpacing: 0.8, fontFamily: "Helvetica-Bold" },
+  itemTitle: { fontFamily: "Times-Bold", fontSize: 11, color: C.maroon },
   cDesc: { flex: 1, paddingRight: 8 },
   cQty: { width: 40, textAlign: "right" },
   cPrice: { width: 95, textAlign: "right" },
   cAmt: { width: 100, textAlign: "right" },
   totalsWrap: { flexDirection: "row", justifyContent: "flex-end", marginTop: 14 },
-  totals: { width: 235 },
-  totalRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 3 },
-  grandRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 7, marginTop: 4, borderTopWidth: 1, borderTopColor: C.ink },
-  balanceBox: { flexDirection: "row", justifyContent: "space-between", marginTop: 6, paddingVertical: 8, paddingHorizontal: 10, backgroundColor: C.blushBg, borderRadius: 4 },
+  totals: { width: 245 },
+  totalRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 3, paddingHorizontal: 4 },
+  grandRow: { flexDirection: "row", justifyContent: "space-between", paddingVertical: 7, paddingHorizontal: 4, marginTop: 4, borderTopWidth: 1.5, borderTopColor: C.ink },
+  balanceBox: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 8, paddingVertical: 9, paddingHorizontal: 14, backgroundColor: C.maroon, borderRadius: 18 },
+  balanceText: { color: "#ffffff", fontFamily: "Helvetica-Bold" },
+  balanceAmount: { color: "#ffffff", fontFamily: "Times-Bold", fontSize: 14 },
   section: { marginTop: 22 },
-  twoCol: { flexDirection: "row", marginTop: 22 },
+  twoCol: { flexDirection: "row", marginTop: 22, padding: 14, backgroundColor: C.pinkSoft, borderRadius: 10 },
   col: { flex: 1, paddingRight: 16 },
-  paidStamp: { position: "absolute", top: 52, right: 175, borderWidth: 1.5, borderColor: C.blush, color: C.blush, paddingVertical: 3, paddingHorizontal: 10, fontFamily: "Helvetica-Bold", fontSize: 11, letterSpacing: 2, transform: "rotate(-8deg)" },
-  footer: { position: "absolute", bottom: 28, left: 44, right: 44, flexDirection: "row", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8, fontSize: 8, color: C.muted },
+  paidStamp: { position: "absolute", top: 40, right: 190, borderWidth: 2, borderColor: C.maroon, color: C.maroon, backgroundColor: "#ffffff", paddingVertical: 3, paddingHorizontal: 12, fontFamily: "Helvetica-Bold", fontSize: 12, letterSpacing: 2, borderRadius: 4, transform: "rotate(-8deg)" },
+  footer: { position: "absolute", bottom: 26, left: 40, right: 40, flexDirection: "row", justifyContent: "space-between", alignItems: "center", borderTopWidth: 1, borderTopColor: C.line, paddingTop: 8, fontSize: 8, color: C.muted },
+  footerNote: { fontFamily: "Times-Italic", fontSize: 10, color: C.maroon },
 });
 
 const money = (n: number, currency: string) => formatIDR(n, currency);
@@ -81,19 +101,26 @@ export function InvoiceDocument({ data }: { data: InvoicePdfData }) {
   return (
     <Document title={`${b.business_name} ${data.invoice_number}`} author={b.business_name} subject={`Invoice ${data.invoice_number}`} creator="Candy_baebe Invoice Manager">
       <Page size="A4" orientation="portrait" style={s.page}>
-        <View style={s.accentBar} fixed />
+        {BAND.map((color, i) => (
+          <View key={i} style={{ position: "absolute", left: 0, right: 0, top: i * 10, height: 10.5, backgroundColor: color }} />
+        ))}
+        <View style={[s.cloud, { top: 18, left: 210, width: 120, height: 34 }]} />
+        <View style={[s.cloud, { top: 50, left: 300, width: 90, height: 26 }]} />
+        <View style={[s.cloud, { top: 84, left: 40, width: 140, height: 30, opacity: 0.55 }]} />
 
         <View style={s.header}>
           <View style={{ maxWidth: 280 }}>
             <View style={s.brandRow}>
-              {data.logo ? (
-                // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt prop
-                <Image style={s.logo} src={{ data: data.logo.data, format: data.logo.format }} />
-              ) : (
-                <View style={s.logoFallback}>
-                  <Text style={s.logoFallbackText}>{(b.business_name || "C").slice(0, 1).toUpperCase()}</Text>
-                </View>
-              )}
+              <View style={s.logoFrame}>
+                {data.logo ? (
+                  // eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt prop
+                  <Image style={s.logo} src={{ data: data.logo.data, format: data.logo.format }} />
+                ) : (
+                  <View style={s.logoFallback}>
+                    <Text style={s.logoFallbackText}>{(b.business_name || "c").slice(0, 1).toLowerCase()}</Text>
+                  </View>
+                )}
+              </View>
               <Text style={s.businessName}>{b.business_name}</Text>
             </View>
             <View style={{ marginTop: 8 }}>
@@ -142,9 +169,9 @@ export function InvoiceDocument({ data }: { data: InvoicePdfData }) {
             <Text style={[s.th, s.cAmt]}>Amount</Text>
           </View>
           {data.items.map((it, i) => (
-            <View key={i} style={s.tr} wrap={false}>
+            <View key={i} style={i % 2 === 1 ? [s.tr, s.trAlt] : s.tr} wrap={false}>
               <View style={s.cDesc}>
-                <Text>{it.description}</Text>
+                <Text style={s.itemTitle}>{it.description}</Text>
                 {it.service_name && it.service_name !== it.description ? <Text style={[s.small, { color: C.muted }]}>{it.service_name}</Text> : null}
               </View>
               <Text style={s.cQty}>{formatNumber(it.quantity)}</Text>
@@ -175,8 +202,8 @@ export function InvoiceDocument({ data }: { data: InvoicePdfData }) {
               <Text>{money(data.amount_paid, cur)}</Text>
             </View>
             <View style={s.balanceBox}>
-              <Text style={s.strong}>{overpaid ? "Overpaid (excess)" : "Balance due"}</Text>
-              <Text style={[s.strong, { color: C.blush }]}>{money(Math.abs(data.balance_due), cur)}</Text>
+              <Text style={s.balanceText}>{overpaid ? "Overpaid (excess)" : "Balance due"}</Text>
+              <Text style={s.balanceAmount}>{money(Math.abs(data.balance_due), cur)}</Text>
             </View>
           </View>
         </View>
@@ -235,7 +262,7 @@ export function InvoiceDocument({ data }: { data: InvoicePdfData }) {
         </View>
 
         <View style={s.footer} fixed>
-          <Text>{b.invoice_footer || `Thank you for choosing ${b.business_name}.`}</Text>
+          <Text style={s.footerNote}>{b.invoice_footer || `Thank you for choosing ${b.business_name}.`}</Text>
           <Text>{data.invoice_number}</Text>
         </View>
       </Page>
