@@ -48,7 +48,9 @@ No other secrets are used.
 ## 3. Deploy (Vercel)
 
 1. Import this GitHub repository at vercel.com → **Add New → Project**.
-2. Add the two environment variables above (Production and Preview).
+2. Add the two environment variables above (Production and Preview) as normal, non-sensitive variables.
+   Do **not** mark them Sensitive/Secret: `NEXT_PUBLIC_*` values are built into the app and must be readable at build time.
+   After changing them, **redeploy** so the new values are used.
 3. Deploy. Then in Supabase **Authentication → URL Configuration** set **Site URL** to your Vercel URL.
 
 Any Node.js host that runs `npm run build && npm start` works too (Node 20.9+).
