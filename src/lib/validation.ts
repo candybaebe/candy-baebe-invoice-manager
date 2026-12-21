@@ -126,7 +126,7 @@ export const settingsSchema = z.object({
     .nullable()
     .optional()
     .transform((v) => v ?? null)
-    .refine((v) => v === null || /^https:\/\//.test(v), "Logo must be an https URL"),
+    .refine((v) => v === null || /^https:\/\//.test(v) || /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(v), "Logo must be an https URL"),
   bank_name: optionalText(120),
   bank_account_name: optionalText(120),
   bank_account_number: optionalText(60),

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { cn } from "@/components/ui/cn";
 import { icons } from "./icons";
 import { Logo } from "./logo";
@@ -24,11 +24,23 @@ function isActive(pathname: string, href: string) {
 }
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
+  // The pathname is request data, so the active state streams in; the links render immediately.
+  return (
+    <Suspense fallback={<NavLinks pathname={null} onNavigate={onNavigate} />}>
+      <ActiveNav onNavigate={onNavigate} />
+    </Suspense>
+  );
+}
+
+function ActiveNav({ onNavigate }: { onNavigate?: () => void }) {
+  return <NavLinks pathname={usePathname()} onNavigate={onNavigate} />;
+}
+
+function NavLinks({ pathname, onNavigate }: { pathname: string | null; onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-0.5" aria-label="Main">
       {NAV.map(({ href, label, icon: Icon }) => {
-        const active = isActive(pathname, href);
+        const active = pathname !== null && isActive(pathname, href);
         return (
           <Link
             key={href}
@@ -51,8 +63,6 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
 
 export function AppShell({ footer, children }: { footer: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[248px_1fr]">

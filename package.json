@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:db": "scripts/test-db.sh",
+    "db:bundle": "scripts/bundle-sql.sh"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

@@ -104,7 +104,7 @@ async function DashboardContent() {
               action={<LinkButton href="/invoices/new" size="sm">Create invoice</LinkButton>}
             />
           ) : (
-            <Table>
+            <Table className="min-w-[520px]">
               <thead>
                 <tr>
                   <Th>Invoice</Th>

@@ -72,7 +72,9 @@ async function InvoiceContent({ params }: { params: PageProps<"/invoices/[id]">[
             ) : (
               <>
                 <PdfActions id={invoice.id} />
-                <RecordPaymentButton invoiceId={invoice.id} balanceDue={balance} today={todayJakarta()} requestId={crypto.randomUUID()} />
+                {balance > 0 && (
+                  <RecordPaymentButton invoiceId={invoice.id} balanceDue={balance} today={todayJakarta()} requestId={crypto.randomUUID()} />
+                )}
               </>
             )}
           </div>
