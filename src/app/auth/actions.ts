@@ -25,7 +25,20 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
     email: parsed.data.email,
     password: parsed.data.password,
   });
-  if (error || !data.user) return { error: "Incorrect email or password.", email };
+  if (error || !data.user) {
+    // Say exactly what went wrong so setup problems (wrong key/URL, unconfirmed email) are visible.
+    console.error("Sign-in failed", { code: error?.code, status: error?.status, message: error?.message });
+    const code = error?.code ?? "";
+    if (code === "invalid_credentials") return { error: "Incorrect email or password.", email };
+    if (code === "email_not_confirmed") return { error: "This email isn't confirmed yet. Confirm the user in Supabase (Authentication > Users).", email };
+    if (error?.status === 401 || /api key/i.test(error?.message ?? "")) {
+      return { error: "The app can't connect to Supabase: the API key is wrong. Check NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in Vercel.", email };
+    }
+    if (error?.name === "AuthRetryableFetchError" || error?.status === 0 || !error?.status) {
+      return { error: "The app can't reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL in Vercel.", email };
+    }
+    return { error: `Sign-in failed (${error?.status ?? "?"} ${code || "error"}): ${error?.message ?? "unknown error"}`, email };
+  }
 
   const { data: member } = await supabase.from("app_members").select("role").eq("user_id", data.user.id).maybeSingle();
   if (!member) {
